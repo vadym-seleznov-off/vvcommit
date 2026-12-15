@@ -60,7 +60,7 @@ def update(flag: str, file: str, directory="") -> None:
             print(f"{GREEN}Restored backup version.{RESET}")
         sys.exit(1)
 
-# HELP FUNCTION TO PRINT TUTORIAL FOR REQUESTS IN TERMINAL
+# HELP FUNCTION TO PRINT BASIC TUTORIAL OF USAGE
 def help() -> None:
     print(f"{GREY}--------------------VV HELP----------{RESET}")
     print(f"{RED}Available commands:{RESET}")
@@ -78,10 +78,10 @@ def help() -> None:
     print(f"{GREEN}push-ex - pushing stuff into existing github repo using github-login and repo-name{RESET}")
     print(f"{GREEN}state - shows programs current settings state {RESET}")
     print(f"{GREEN}update - for getting newest version of tool from github! (--no-backup for not creating .bak file){RESET}")
-    print(f"{GREEN}If you use branch request you should give extra argument with branch name{RESET}")
+    print(f"{GREEN}If you use branch command syou should give extra argument with branch name{RESET}")
     print(f"{GREEN}EXAMPLE:{RESET} python ./vvcommit.py branch \"main\" \"small fix\"")
 
-# THIS FUNCTION IS FOR PRINTING USAGE OF ANY REQUEST
+# THIS FUNCTION IS FOR PRINTING USAGE OF ANY COMMAND 
 def usage(message: str) -> None:
     print(f'{RED}ERROR{RESET}: {GREY}usage: python ./vvcommit.py {message}{RESET}')
     sys.exit(1)
@@ -524,7 +524,7 @@ def state() -> None:
     print(f"{GREY}LOGIN:{RESET} {GREEN}{login}{RESET}")
     print(f"{GREY}METHOD:{RESET} {GREEN}{method}{RESET}")
 
-# REQUESTS MAP
+# COMMANDS MAP
 COMMANDS = {
     "switch":           switch_methods,
     "com":              handle_com,

@@ -444,14 +444,14 @@ def handle_update():
             # Update all files with no backup
             print(f"{GREY}UPDATING ALL {GREEN}PYTHON{RESET} {GREY}FILES{RESET}")
             for pyfile in py_files:
-                update("no-backup", pyfile)
+                update("no-backup", str(pyfile))
 
             print(f"{GREY}UPDATING ALL {GREEN}MARKDOWN{RESET} {GREY}FILES{RESET}")
             
             for mdfile in md_files:
-                update("no-backup", mdfile, "docs")
+                update("no-backup", str(mdfile), "docs")
             
-            update("no-backup", readme_file)
+            update("no-backup", str(readme_file))
         else:
             print(f'There is no such flag: {sys.argv[2]}')
             help()
@@ -459,13 +459,13 @@ def handle_update():
     # Update and create backups for all files
     print(f"{GREY}UPDATING ALL {GREEN}PYTHON{RESET} {GREY}FILES{RESET}")
     for pyfile in py_files:
-        update("backup", pyfile)
+        update("backup", str(pyfile))
 
     print(f"{GREY}UPDATING ALL {GREEN}MARKDOWN{RESET} {GREY}FILES{RESET}")
     for mdfile in md_files:
-        update("backup", mdfile, "docs")
+        update("backup", str(mdfile), "docs")
 
-    update("backup", readme_file)
+    update("backup", str(readme_file))
 
 def handle_branch_create():
     if len(sys.argv) < 4:
@@ -512,7 +512,7 @@ def _get_repo_name() -> str:
         return repo_root.replace("\\", "/").rstrip("/").split("/")[-1]
 
     except subprocess.CalledProcessError:
-        return None
+        return ""
 
 def handle_settings_reset() -> None:
     cfg.reset()

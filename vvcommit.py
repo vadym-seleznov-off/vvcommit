@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-
 import subprocess
 import sys
 import os
@@ -64,7 +63,7 @@ def update(flag: str, file: str, directory="") -> None:
 # HELP FUNCTION TO PRINT TUTORIAL FOR REQUESTS IN TERMINAL
 def help() -> None:
     print(f"{GREY}--------------------VV HELP----------{RESET}")
-    print(f"{RED}Request options:{RESET}")
+    print(f"{RED}Available commands:{RESET}")
     print(f"{GREEN}curr - git commit and push into current branch{RESET}")
     print(f"{GREEN}switch - switches current git auth method HTTPS->SSH and SSH->HTTPS{RESET}")
     print(f"{GREEN}settings - save some information about user to not provide it many times{RESET}")
@@ -132,8 +131,7 @@ def commit_branch(branch: str, commit_message) -> None:
 def commit(commit_message: str) -> None:
     repo_name = _get_repo_name()
     if repo_name == "vvcommit":
-        settings_remove()
-    
+        cfg.reset()
     subprocess.run(["git", "add", "."])
 
     result = subprocess.run(["git", "commit", "-m", commit_message])
@@ -415,7 +413,7 @@ def handle_push_ex():
     elif len(sys.argv) == 3:
         login = cfg.login
         if login:
-            init(USER_LOGIN, sys.argv[2])
+            init(cfg.login, sys.argv[2])
         else:
             print(f"{RED}Could not load a github login from settings!{RESET}")
             sys.exit(1)
@@ -527,7 +525,7 @@ def state() -> None:
     print(f"{GREY}METHOD:{RESET} {GREEN}{method}{RESET}")
 
 # REQUESTS MAP
-REQUESTS = {
+COMMANDS = {
     "switch":           switch_methods,
     "com":              handle_com,
     "settings":         handle_settings,
@@ -578,15 +576,15 @@ def main() -> None:
         print(f"{GREY} to save your info to settings use: vvcommit settings <github-login> <s/h> (SSH OR HTTPS){RESET}")
 
     if len(sys.argv) < 2:
-        usage("request")
+        usage("<command>")
 
-    request = sys.argv[1]
+    command = sys.argv[1]
 
-    handler = REQUESTS.get(request)
+    handler = COMMANDS.get(command)
     if handler:
         handler()
     else:
-        print(f"{RED}ERROR:{RESET} no such request!")
+        print(f"{RED}ERROR:{RESET} no such command!")
         help()
 
 if __name__ == "__main__":

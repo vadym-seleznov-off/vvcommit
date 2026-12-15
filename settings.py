@@ -1,11 +1,10 @@
-#!/usr/bin/env python3
-
 from auth import AuthMethodType
 from pathlib import Path
 import os
 import sys
 
 # CONSTANTS FOR CONSOLE COLORS
+# Example: "\033[31mTHIS TEXT IS GREEN\033[0m"
 RED = "\033[31m"
 GREEN = "\033[32m"
 GREY = "\033[90m"

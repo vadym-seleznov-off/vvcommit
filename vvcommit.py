@@ -15,6 +15,18 @@ GREEN = "\033[32m"
 GREY = "\033[90m"
 RESET = "\033[0m"
 
+# PRINT SOMETHING IN GREEN COLOR
+def print_green(text: str) -> None:
+    print(f"{GREEN}{text}{RESET}")
+
+# PRINT SOMETHING IN GREY COLOR:
+def print_grey(text: str) -> None:
+    print(f"{GREY}{text}{RESET}")
+
+# PRINT SOMETHING IN RED COLOR:
+def print_red(text: str) -> None:
+    print(f"{RED}{text}{RESET}")
+
 # OTHER CONSTANTS
 BRANCH_TYPES = {
         "f": "feature",
@@ -146,10 +158,8 @@ def commit(commit_message: str) -> None:
 
 # PULL STUFF FROM CURRENT OR SPECIFIC BRANCH
 def pull(branch: str = "none") -> None:
-    if branch == "none":
-        subprocess.run(["git", "pull"])
-    else:
-        subprocess.run(["git", "pull", "origin", branch])
+    print_grey("Pulling things....")
+    subprocess.run(["git", "pull"]) if branch else subprocess.run(["git", "pull", "origin", branch])
 
 # INIT GIT REPO ABSOLUTELY FROM SCRATCH
 # to use it just go to github website create new repo
@@ -346,10 +356,7 @@ def detect_method():
 def switch(url: str, method: AuthMethodType):
     BASE = find_base(url)
 
-    if method == AuthMethodType.HTTPS:
-        full = f"git@github.com:{BASE}"
-    else:
-        full = f"https://github.com/{BASE}"
+    full = f"git@github.com:{BASE}" if method == AuthMethodType.HTTPS else f"https://github.com/{BASE}"
 
     subprocess.run(["git", "remote", "set-url", "origin", full])
 

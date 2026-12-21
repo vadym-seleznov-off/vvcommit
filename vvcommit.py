@@ -573,14 +573,14 @@ def load_settings():
 def main() -> None:
     global cfg
 
-    print(f"{GREEN}Welcome from vvcommit!{RESET}")
+    print_green("Welcome from vvcommit!")
     
     (login, method) = load_settings()
     if login and method:
         cfg.update(login, method)
     else:
-        print(f"{GREY} Could not load name and prefered auth method from settings!{RESET}")
-        print(f"{GREY} to save your info to settings use: vvcommit settings <github-login> <s/h> (SSH OR HTTPS){RESET}")
+        print_grey("Could not load name and prefered auth method from settings!")
+        print_grey("to save your info to settings use: vvcommit settings <github-login> <s/h> (SSH OR HTTPS)")
 
     if len(sys.argv) < 2:
         usage("<command>")
@@ -591,7 +591,7 @@ def main() -> None:
     if handler:
         handler()
     else:
-        print(f"{RED}ERROR:{RESET} no such command!")
+        print_red("ERROR: no such command!")
         help()
 
 if __name__ == "__main__":

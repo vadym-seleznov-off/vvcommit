@@ -157,9 +157,12 @@ def commit(commit_message: str) -> None:
     print(f'{GREEN}Successful commit: {commit_message}{RESET}')
 
 # PULL STUFF FROM CURRENT OR SPECIFIC BRANCH
-def pull(branch: str = "none") -> None:
+def pull(branch: str | None = None) -> None:
     print_grey("Pulling things....")
-    subprocess.run(["git", "pull"]) if branch else subprocess.run(["git", "pull", "origin", branch])
+    if branch:
+        subprocess.run(["git", "pull", "origin", branch])
+    else:
+        subprocess.run(["git", "pull"])
 
 # INIT GIT REPO ABSOLUTELY FROM SCRATCH
 # to use it just go to github website create new repo
@@ -420,7 +423,7 @@ def handle_push_ex():
     elif len(sys.argv) == 3:
         login = cfg.login
         if login:
-            init(cfg.login, sys.argv[2])
+            push_ex(cfg.login, sys.argv[2])
         else:
             print(f"{RED}Could not load a github login from settings!{RESET}")
             sys.exit(1)
@@ -459,6 +462,7 @@ def handle_update():
                 update("no-backup", str(mdfile), "docs")
             
             update("no-backup", str(readme_file))
+            return
         else:
             print(f'There is no such flag: {sys.argv[2]}')
             help()
